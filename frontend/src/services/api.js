@@ -247,3 +247,17 @@ export async function deleteTeacher(id) {
 export function getStudentAnalysis(id) {
   return request(`/attendance/analysis/${id}`);
 }
+
+// 💬 Parent messages
+
+export function getMessageSettings() {
+  return request("/messages/settings");
+}
+
+export function saveMessageSettings(payload) {
+  return request("/messages/settings", { method: "PUT", body: JSON.stringify(payload) });
+}
+
+export function getAbsentStudents(date) {
+  return request(`/messages/absent?date=${date}`);
+}

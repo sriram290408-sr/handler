@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Users, GraduationCap, ClipboardCheck, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, GraduationCap, ClipboardCheck, LogOut, MessageCircle } from "lucide-react";
 import logo from "../assets/handler.png";
 
 const links = [
@@ -7,6 +7,7 @@ const links = [
   { to: "/students", label: "Students", Icon: Users },
   { to: "/teachers", label: "Teachers", Icon: GraduationCap },
   { to: "/attendance", label: "Attendance", Icon: ClipboardCheck },
+  { to: "/messages", label: "Messages", Icon: MessageCircle },
 ];
 
 export default function Sidebar({ username }) {
@@ -25,7 +26,7 @@ export default function Sidebar({ username }) {
         <span className="font-display text-xl font-semibold">Handler</span>
       </div>
 
-      <nav aria-label="Main" className="order-last grid w-full grid-cols-4 gap-1 lg:order-none lg:flex lg:flex-col">
+      <nav aria-label="Main" className="order-last grid w-full grid-cols-5 gap-1 lg:order-none lg:flex lg:flex-col">
         {links.map(({ to, label, Icon }) => (
           <NavLink
             key={to}

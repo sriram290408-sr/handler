@@ -12,7 +12,9 @@ from models.attendence import Attendance
 from models.teacher import Teacher
 from models.teacher_attendance import TeacherAttendance
 
-from routers import auth, student, dashboard, attendence, teacher
+from models.message_settings import MessageSettings
+
+from routers import auth, student, dashboard, attendence, teacher, messages
 
 
 def seed_default_admin():
@@ -74,6 +76,7 @@ app.include_router(student.router)
 app.include_router(dashboard.router)
 app.include_router(attendence.router)
 app.include_router(teacher.router)
+app.include_router(messages.router)
 
 
 @app.get("/")

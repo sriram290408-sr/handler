@@ -9,6 +9,7 @@ import Dashboard from "../pages/Dashboard";
 import Students from "../pages/Students";
 import Teachers from "../pages/Teachers";
 import Attendance from "../pages/Attendance";
+import Messages from "../pages/Messages";
 import StudentAnalysis from "../pages/StudentAnalysis";
 
 import ProtectedLayout from "../layouts/ProtectedLayout";
@@ -52,6 +53,11 @@ const router = createBrowserRouter([
       {
         path: "attendance",
         element: <Attendance />,
+      },
+
+      {
+        path: "messages",
+        element: <Messages />,
       },
 
       {
