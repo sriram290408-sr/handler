@@ -64,9 +64,11 @@ def get_current_user(
 
 
 def require_admin(current_user: User = Depends(get_current_user)) -> User:
-    if current_user.email.lower() != settings.admin_email.lower():
+    # There is no sign-up, so every account is an admin unless ADMIN_EMAILS narrows it.
+    admins = {e.strip().lower() for e in settings.admin_emails.split(",") if e.strip()}
+    if admins and current_user.email.lower() not in admins:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Only the admin account can use this page. The admin is the login set in ADMIN_EMAIL.",
+            detail="Only admin accounts can use this page.",
         )
     return current_user
