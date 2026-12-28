@@ -1,0 +1,23 @@
+name: Send absence messages
+
+# Asks the backend every 15 minutes; the backend decides whether it is a working
+# day and the chosen time has passed, and never messages a student twice a day.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    env:
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+    steps:
+      - name: Send due messages
+        if: env.CRON_SECRET != ''
+        run: >
+          curl --fail-with-body --silent --show-error --max-time 300
+          -X POST -H "X-Cron-Secret: $CRON_SECRET"
+          https://handler-snowy.vercel.app/messages/run

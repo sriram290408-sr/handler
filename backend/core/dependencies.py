@@ -61,3 +61,12 @@ def get_current_user(
         )
 
     return user
+
+
+def require_admin(current_user: User = Depends(get_current_user)) -> User:
+    if current_user.email.lower() != settings.admin_email.lower():
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only the admin account can use this page. The admin is the login set in ADMIN_EMAIL.",
+        )
+    return current_user

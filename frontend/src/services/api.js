@@ -258,6 +258,14 @@ export function saveMessageSettings(payload) {
   return request("/messages/settings", { method: "PUT", body: JSON.stringify(payload) });
 }
 
+export function getRemovedStudents() {
+  return request("/messages/removed");
+}
+
+export function setStudentRemoved(id, removed) {
+  return request(`/messages/removed/${id}`, { method: removed ? "PUT" : "DELETE" });
+}
+
 export function getAbsentStudents(date) {
   return request(`/messages/absent?date=${date}`);
 }

@@ -12,7 +12,7 @@ from models.attendence import Attendance
 from models.teacher import Teacher
 from models.teacher_attendance import TeacherAttendance
 
-from models.message_settings import MessageSettings
+from models.message_settings import MessageExcluded, MessageLog, MessageSettings
 
 from routers import auth, student, dashboard, attendence, teacher, messages
 
@@ -77,6 +77,7 @@ app.include_router(dashboard.router)
 app.include_router(attendence.router)
 app.include_router(teacher.router)
 app.include_router(messages.router)
+app.include_router(messages.scheduler_router)
 
 
 @app.get("/")
