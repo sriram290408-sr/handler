@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import inspect, text
 
 from config import settings
 from core.security import hash_password
@@ -12,7 +13,9 @@ from models.attendence import Attendance
 from models.teacher import Teacher
 from models.teacher_attendance import TeacherAttendance
 
-from routers import auth, student, dashboard, attendence, teacher
+from models.message_settings import MessageExcluded, MessageLog, MessageSettings
+
+from routers import auth, student, dashboard, attendence, teacher, messages
 
 
 def seed_default_admin():
@@ -41,6 +44,16 @@ def seed_default_admin():
         db.close()
 
 
+def add_missing_columns():
+    # create_all does not change a table that already exists
+    columns = {c["name"] for c in inspect(engine).get_columns("message_settings")}
+    if "auto_enabled" not in columns:
+        with engine.begin() as connection:
+            connection.execute(
+                text("ALTER TABLE message_settings ADD COLUMN auto_enabled BOOLEAN NOT NULL DEFAULT FALSE")
+            )
+
+
 app = FastAPI(title="Student Management API")
 
 
@@ -65,6 +78,7 @@ def startup():
     print("App starting...")
 
     Base.metadata.create_all(bind=engine)
+    add_missing_columns()
 
     seed_default_admin()
 
@@ -74,6 +88,8 @@ app.include_router(student.router)
 app.include_router(dashboard.router)
 app.include_router(attendence.router)
 app.include_router(teacher.router)
+app.include_router(messages.router)
+app.include_router(messages.scheduler_router)
 
 
 @app.get("/")
