@@ -31,4 +31,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist
+      # GitHub's branch build also runs while Pages Source is a branch; finish after it
+      - run: sleep 120
       - uses: actions/deploy-pages@v4
