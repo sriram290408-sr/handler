@@ -1,1 +1,95 @@
 @import "tailwindcss";
+@import "@fontsource-variable/lexend";
+@import "@fontsource-variable/source-sans-3";
+
+/* Colours come from the Handler logo: navy and blue for actions, green for present. */
+@theme {
+  --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-display: "Lexend Variable", system-ui, sans-serif;
+  --color-indigo-50: #eef5fd;
+  --color-indigo-100: #dbe9fa;
+  --color-indigo-200: #bcd6f5;
+  --color-indigo-300: #8dbaec;
+  --color-indigo-400: #5596de;
+  --color-indigo-500: #2b7bd1;
+  --color-indigo-600: #1668c7;
+  --color-indigo-700: #1153a3;
+  --color-indigo-800: #114686;
+  --color-indigo-900: #0b2a5b;
+  --color-indigo-950: #071c40;
+  --color-blue-50: #eef5fd;
+  --color-blue-100: #dbe9fa;
+  --color-blue-200: #bcd6f5;
+  --color-blue-300: #8dbaec;
+  --color-blue-400: #5596de;
+  --color-blue-500: #2b7bd1;
+  --color-blue-600: #1668c7;
+  --color-blue-700: #1153a3;
+  --color-blue-800: #114686;
+  --color-blue-900: #0b2a5b;
+  --color-blue-950: #071c40;
+  --color-gray-50: #f4f7fb;
+  --color-gray-100: #ebf0f6;
+  --color-gray-200: #dce3ed;
+  --color-gray-300: #c2cddc;
+  --color-gray-400: #8796ac;
+  --color-gray-500: #5d6c84;
+  --color-gray-600: #47566e;
+  --color-gray-700: #36445a;
+  --color-gray-800: #222f45;
+  --color-gray-900: #12213a;
+  --color-gray-950: #0a1428;
+  --color-slate-50: #f4f7fb;
+  --color-slate-100: #ebf0f6;
+  --color-slate-200: #dce3ed;
+  --color-slate-300: #c2cddc;
+  --color-slate-400: #8796ac;
+  --color-slate-500: #5d6c84;
+  --color-slate-600: #47566e;
+  --color-slate-700: #36445a;
+  --color-slate-800: #222f45;
+  --color-slate-900: #12213a;
+  --color-slate-950: #0a1428;
+  --color-emerald-50: #eff8ee;
+  --color-emerald-100: #dbefd8;
+  --color-emerald-200: #b7dfb2;
+  --color-emerald-300: #88c881;
+  --color-emerald-400: #55aa4e;
+  --color-emerald-500: #3a9436;
+  --color-emerald-600: #2b7a2a;
+  --color-emerald-700: #236123;
+  --color-emerald-800: #1f4d1f;
+  --color-emerald-900: #1a401b;
+  --color-emerald-950: #0c240d;
+  --color-green-50: #eff8ee;
+  --color-green-100: #dbefd8;
+  --color-green-200: #b7dfb2;
+  --color-green-300: #88c881;
+  --color-green-400: #55aa4e;
+  --color-green-500: #3a9436;
+  --color-green-600: #2b7a2a;
+  --color-green-700: #236123;
+  --color-green-800: #1f4d1f;
+  --color-green-900: #1a401b;
+  --color-green-950: #0c240d;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1.125rem;
+}
+
+@layer base {
+  body { background: var(--color-gray-50); color: var(--color-gray-900); font-size: 1rem; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; }
+  table { font-variant-numeric: tabular-nums; }
+  tbody tr { transition: background-color 150ms; }
+  tbody tr:hover { background: var(--color-indigo-50); }
+  button, a, input, select, textarea { transition: background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms, filter 150ms; }
+  button:not(:disabled), select { cursor: pointer; }
+  button:not(:disabled):hover { filter: brightness(0.96); }
+  button:not(:disabled):active { filter: brightness(0.9); }
+  button:disabled { cursor: not-allowed; opacity: 0.6; }
+  input:not([type="checkbox"]):hover, select:hover, textarea:hover { border-color: var(--color-gray-400); }
+  :focus-visible { outline: 2px solid var(--color-indigo-500); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Users, TrendingUp, CircleCheck, CircleX } from "lucide-react";
 import {
   Cell,
   Legend,
@@ -233,7 +234,7 @@ export default function Dashboard() {
           }
           color="text-indigo-600"
           bg="bg-indigo-100"
-          icon="👨‍🎓"
+          icon={<Users />}
         />
 
         <Card
@@ -244,7 +245,7 @@ export default function Dashboard() {
           }%`}
           color="text-cyan-600"
           bg="bg-cyan-100"
-          icon="📈"
+          icon={<TrendingUp />}
         />
 
         <Card
@@ -255,7 +256,7 @@ export default function Dashboard() {
           }
           color="text-green-600"
           bg="bg-green-100"
-          icon="✅"
+          icon={<CircleCheck />}
         />
 
         <Card
@@ -266,7 +267,7 @@ export default function Dashboard() {
           }
           color="text-red-500"
           bg="bg-red-100"
-          icon="❌"
+          icon={<CircleX />}
         />
       </div>
 
@@ -280,8 +281,7 @@ export default function Dashboard() {
             </h3>
 
             <p className="text-sm text-gray-500">
-              Real backend student
-              distribution
+              Students in each standard
             </p>
           </div>
 
@@ -344,8 +344,7 @@ export default function Dashboard() {
             </h3>
 
             <p className="text-sm text-gray-500">
-              Real backend attendance
-              analytics
+              Attendance percentage by month
             </p>
           </div>
 

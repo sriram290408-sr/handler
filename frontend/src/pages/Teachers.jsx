@@ -359,7 +359,7 @@ export default function Teachers() {
               className="rounded-3xl bg-white p-5 shadow-sm"
             >
               {/* TOP */}
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-col-reverse gap-3 [&>div:last-child]:justify-end">
                 <div className="flex min-w-0 gap-3">
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600">
                     <User size={24} />
@@ -370,8 +370,8 @@ export default function Teachers() {
                       {teacher.name}
                     </h2>
 
-                    <p className="mt-1 flex items-center gap-2 truncate text-sm text-gray-500">
-                      <Mail size={14} />
+                    <p className="mt-1 flex items-center gap-2 break-all text-sm text-gray-500">
+                      <Mail size={14} className="shrink-0" />
                       {teacher.email}
                     </p>
 
@@ -385,6 +385,7 @@ export default function Teachers() {
                 {/* ACTIONS */}
                 <div className="flex shrink-0 gap-2">
                   <button
+                    aria-label={`View ${teacher.name}`}
                     onClick={() => setSelectedTeacher(teacher)}
                     className="rounded-xl bg-blue-100 p-2 text-blue-600"
                   >
@@ -392,6 +393,7 @@ export default function Teachers() {
                   </button>
 
                   <button
+                    aria-label={`Edit ${teacher.name}`}
                     onClick={() => openEdit(teacher)}
                     className="rounded-xl bg-indigo-100 p-2 text-indigo-600"
                   >

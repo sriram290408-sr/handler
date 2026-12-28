@@ -665,7 +665,7 @@ export default function Students() {
               <button
                 onClick={handleReplaceAll}
                 disabled={replaceLoading}
-                className="w-full rounded bg-purple-600 px-4 py-2 text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-70"
+                className="w-full rounded bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {replaceLoading ? "Replacing..." : "Replace All Matches"}
               </button>
@@ -911,7 +911,7 @@ export default function Students() {
                 SCHOOL, DOB, COMMUNITY, BLOOD GROUP, ADDRESS, MB-PARENTS,
                 PARENTS OCCUPATION
               </p>
-              <label className="mt-3 inline-block cursor-pointer rounded bg-purple-500 px-4 py-2 text-sm text-white hover:bg-purple-600">
+              <label className="mt-3 inline-block cursor-pointer rounded bg-indigo-500 px-4 py-2 text-sm text-white hover:bg-indigo-600">
                 {uploadLoading ? "Uploading..." : "Bulk Upload"}
                 <input
                   type="file"
