@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 
 if (!API_BASE_URL) {
   throw new Error("VITE_API_BASE_URL is not defined");
@@ -240,4 +240,10 @@ export async function deleteTeacher(id) {
   return request(`/teachers/${id}`, {
     method: "DELETE",
   });
+}
+
+// 📅 Attendance
+
+export function getStudentAnalysis(id) {
+  return request(`/attendance/analysis/${id}`);
 }

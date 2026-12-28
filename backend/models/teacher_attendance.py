@@ -5,6 +5,7 @@ from sqlalchemy import (
     Date,
     ForeignKey,
     DateTime,
+    UniqueConstraint,
     func,
 )
 
@@ -13,6 +14,7 @@ from database import Base
 
 class TeacherAttendance(Base):
     __tablename__ = "teacher_attendance"
+    __table_args__ = (UniqueConstraint("teacher_id", "date", name="uq_teacher_attendance_day"),)
 
     id = Column(Integer, primary_key=True, index=True)
 

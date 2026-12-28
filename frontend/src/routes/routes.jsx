@@ -9,6 +9,7 @@ import Dashboard from "../pages/Dashboard";
 import Students from "../pages/Students";
 import Teachers from "../pages/Teachers";
 import Attendance from "../pages/Attendance";
+import StudentAnalysis from "../pages/StudentAnalysis";
 
 import ProtectedLayout from "../layouts/ProtectedLayout";
 import ProtectedRoute from "../components/ProtectedRoute";
@@ -52,6 +53,11 @@ const router = createBrowserRouter([
         path: "attendance",
         element: <Attendance />,
       },
+
+      {
+        path: "attendance/:id",
+        element: <StudentAnalysis />,
+      },
     ],
   },
 
@@ -59,6 +65,6 @@ const router = createBrowserRouter([
     path: "*",
     element: <Navigate to="/dashboard" replace />,
   },
-]);
+], { basename: import.meta.env.BASE_URL });
 
 export default router;

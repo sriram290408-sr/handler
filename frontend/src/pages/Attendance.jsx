@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 const WS_URL = API_BASE_URL.replace(/^http/, "ws") + "/attendance/ws";
 
 function todayStr() {
-  return new Date().toISOString().split("T")[0];
+  // local date (toISOString gives the UTC date, which is yesterday before 05:30 IST)
+  return new Date().toLocaleDateString("en-CA");
 }
 
 function formatDisplay(dateStr) {
