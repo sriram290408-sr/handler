@@ -1,5 +1,9 @@
 # Handler — School Management & Attendance Platform
 
+<p align="center">
+  <img src="./assets/handler-readme-banner.svg" alt="Handler school management and attendance platform" width="100%" />
+</p>
+
 A centralized digital platform for managing student information, teacher records, daily attendance, attendance insights, and parent communication.
 
 ## About Handler
