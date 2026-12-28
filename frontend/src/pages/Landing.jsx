@@ -1,334 +1,103 @@
 import { useNavigate } from "react-router-dom";
-import {
-  GraduationCap,
-  ArrowRight,
-  CheckCircle2,
-  Users,
-  CalendarCheck,
-  ShieldCheck,
-  MessageCircle,
-  ClipboardList,
-  BellRing,
-} from "lucide-react";
+import { ClipboardCheck, Users, GraduationCap, BarChart3 } from "lucide-react";
+import logo from "../assets/handler.png";
+
+const features = [
+  { Icon: ClipboardCheck, title: "Daily attendance", text: "Mark students and teachers present, absent or on leave." },
+  { Icon: Users, title: "Student records", text: "Keep class, family and contact details, and search them by name or class." },
+  { Icon: GraduationCap, title: "Teacher details", text: "Record qualifications, subjects and assigned classes." },
+  { Icon: BarChart3, title: "Attendance trends", text: "See today's numbers and each student's month-by-month record." },
+];
+
+const sample = [
+  ["Student A", "PPPAP"],
+  ["Student B", "PPPPP"],
+  ["Student C", "PLPPP"],
+  ["Student D", "APPPP"],
+];
+
+const marks = {
+  P: ["Present", "bg-green-100 text-green-800"],
+  A: ["Absent", "bg-red-100 text-red-700"],
+  L: ["Leave", "bg-amber-100 text-amber-800"],
+};
 
 export default function Landing() {
   const navigate = useNavigate();
-
-  const features = [
-    {
-      icon: <Users size={22} />,
-      title: "Student Records",
-      desc: "Manage student details, class information, and parent contact records easily.",
-    },
-    {
-      icon: <CalendarCheck size={22} />,
-      title: "Attendance Management",
-      desc: "Teachers can mark and maintain attendance records in a simple workflow.",
-    },
-    {
-      icon: <MessageCircle size={22} />,
-      title: "Parent Communication",
-      desc: "Send important updates and attendance alerts to parents when needed.",
-    },
-    {
-      icon: <ClipboardList size={22} />,
-      title: "Organized Data",
-      desc: "Keep school records clean, structured, and easy to access.",
-    },
-    {
-      icon: <BellRing size={22} />,
-      title: "Notifications",
-      desc: "Notify parents and staff about absentees, announcements, and updates.",
-    },
-    {
-      icon: <ShieldCheck size={22} />,
-      title: "Secure Access",
-      desc: "Role-based access for admins and teachers to protect school data.",
-    },
-  ];
+  const primary = "rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700";
 
   return (
-    <div className="min-h-screen bg-[#f8faf7] text-slate-900">
-      <div className="mx-auto max-w-7xl px-6 py-6">
-        {/* Navbar */}
-        <nav className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-6 py-4 shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white">
-              <GraduationCap size={23} />
-            </div>
+    <div className="min-h-screen bg-white">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        <div className="flex items-center gap-3">
+          <img src={logo} alt="" className="h-11 w-11" />
+          <span className="font-display text-xl font-semibold text-indigo-900">Handler</span>
+        </div>
+        <button onClick={() => navigate("/login")} className={primary}>Log in</button>
+      </header>
 
-            <div>
-              <h1 className="text-xl font-bold tracking-tight">Handler</h1>
-              <p className="text-xs text-slate-500">
-                Student Management System
-              </p>
-            </div>
-          </div>
-
-          <div className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
-            <a href="#features" className="hover:text-emerald-700">
-              Features
-            </a>
-            <a href="#workflow" className="hover:text-emerald-700">
-              Workflow
-            </a>
-            <a href="#contact" className="hover:text-emerald-700">
-              Contact
-            </a>
-          </div>
-
-          <button
-            onClick={() => navigate("/login")}
-            className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
-          >
-            Login
-          </button>
-        </nav>
-
-        {/* Hero */}
-        <section className="grid items-center gap-12 py-20 lg:grid-cols-2">
+      <section className="bg-gray-50">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:py-24">
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700">
-              <CheckCircle2 size={16} />
-              Simple school management platform
-            </div>
-
-            <h2 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight text-slate-950 md:text-5xl">
-              Manage students, attendance, and parent communication in one
-              system.
-            </h2>
-
-            <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 md:text-lg">
-              Handler helps schools maintain student records, track attendance,
-              and communicate with parents using a clean and easy-to-use
-              platform.
+            <h1 className="max-w-xl text-4xl font-semibold leading-tight text-indigo-900 md:text-5xl">
+              The school register, without the paper
+            </h1>
+            <p className="mt-5 max-w-md text-lg text-gray-600">
+              Mark attendance for students and teachers, and keep their details where you can find them.
             </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => navigate("/login")}
-                className="flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
-              >
-                Access Dashboard
-                <ArrowRight size={17} />
-              </button>
-
-              <button
-                onClick={() => {
-                  const section = document.getElementById("features");
-                  section?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700"
-              >
-                View Features
-              </button>
-            </div>
-
-            <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-3">
-              {["Easy to use", "Secure login", "School focused"].map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-600"
-                >
-                  <CheckCircle2 size={17} className="text-emerald-600" />
-                  {item}
-                </div>
-              ))}
-            </div>
+            <button onClick={() => navigate("/login")} className={`mt-8 ${primary}`}>Open your dashboard</button>
           </div>
 
-          {/* Right Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="mb-6">
-              <p className="text-sm font-semibold text-emerald-700">
-                Dashboard Preview
-              </p>
-              <h3 className="mt-2 text-2xl font-bold text-slate-950">
-                School Operations Made Simple
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
-                A clean dashboard experience for admins and teachers to manage
-                everyday school activities.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-5">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                    <CalendarCheck size={22} />
-                  </div>
-
-                  <div>
-                    <h4 className="font-semibold text-slate-950">
-                      Attendance Tracking
-                    </h4>
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
-                      Mark daily attendance and maintain records efficiently.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-amber-100 bg-amber-50 p-5">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-500 text-white">
-                    <MessageCircle size={22} />
-                  </div>
-
-                  <div>
-                    <h4 className="font-semibold text-slate-950">
-                      Parent Updates
-                    </h4>
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
-                      Keep parents informed about attendance and school updates.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-800 text-white">
-                    <ShieldCheck size={22} />
-                  </div>
-
-                  <div>
-                    <h4 className="font-semibold text-slate-950">
-                      Secure Management
-                    </h4>
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
-                      Protect data with separate access for admins and teachers.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Features */}
-        <section id="features" className="py-14">
-          <div className="mb-10 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
-              Features
-            </p>
-
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 md:text-4xl">
-              Essential tools for school management
-            </h2>
-
-            <p className="mt-4 text-base leading-7 text-slate-600">
-              Handler focuses on the important parts of school administration
-              without making the system complicated.
-            </p>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {features.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-200 hover:shadow-md"
-              >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                  {item.icon}
-                </div>
-
-                <h3 className="text-lg font-semibold text-slate-950">
-                  {item.title}
-                </h3>
-
-                <p className="mt-2 text-sm leading-6 text-slate-500">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Workflow */}
-        <section id="workflow" className="py-14">
-          <div className="rounded-2xl bg-slate-900 p-8 text-white md:p-10">
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-wide text-emerald-300">
-                  Workflow
-                </p>
-
-                <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">
-                  Designed for daily school operations
-                </h2>
-
-                <p className="mt-4 text-base leading-7 text-slate-300">
-                  Teachers mark attendance, admins manage records, and parents
-                  receive important updates when required.
-                </p>
-
-                <button
-                  onClick={() => navigate("/login")}
-                  className="mt-7 flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-600"
-                >
-                  Login to Continue
-                  <ArrowRight size={17} />
-                </button>
-              </div>
-
-              <div className="space-y-3">
-                {[
-                  "Teacher marks attendance",
-                  "System stores the records",
-                  "Admin manages student details",
-                  "Parents receive updates",
-                ].map((step, index) => (
-                  <div
-                    key={step}
-                    className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-4"
-                  >
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500 text-sm font-bold text-white">
-                      {index + 1}
-                    </div>
-
-                    <p className="text-sm font-medium text-slate-100">{step}</p>
-                  </div>
+          <figure className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xl shadow-indigo-900/10">
+            <figcaption className="mb-3 flex items-baseline justify-between">
+              <span className="font-display font-semibold">Class register</span>
+              <span className="text-sm text-gray-500">Sample data</span>
+            </figcaption>
+            <table className="w-full text-left">
+              <thead>
+                <tr className="border-b-2 border-indigo-900 text-sm text-gray-500">
+                  <th className="py-2 font-semibold">Name</th>
+                  {["Mon", "Tue", "Wed", "Thu", "Fri"].map((d) => (
+                    <th key={d} className="py-2 text-center font-semibold">{d}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sample.map(([name, week]) => (
+                  <tr key={name} className="border-b border-gray-200">
+                    <td className="py-3 font-semibold">{name}</td>
+                    {[...week].map((m, i) => (
+                      <td key={i} className="py-3 text-center">
+                        <abbr title={marks[m][0]} className={`inline-block w-7 rounded py-0.5 text-sm font-bold no-underline ${marks[m][1]}`}>{m}</abbr>
+                      </td>
+                    ))}
+                  </tr>
                 ))}
+              </tbody>
+            </table>
+            <p className="mt-3 text-sm text-gray-500">P present, A absent, L leave</p>
+          </figure>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <h2 className="text-2xl font-semibold text-indigo-900">What you can do</h2>
+        <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {features.map(({ Icon, title, text }) => (
+            <div key={title} className="flex gap-4 border-t border-gray-200 pt-5">
+              <Icon className="shrink-0 text-indigo-600" aria-hidden="true" />
+              <div>
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-1 text-gray-600">{text}</p>
               </div>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </section>
 
-        {/* CTA */}
-        <section id="contact" className="py-14">
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm md:p-10">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-950 md:text-4xl">
-              Start managing your school more efficiently
-            </h2>
-
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600">
-              Login to access your dashboard and manage students, attendance,
-              and communication from one place.
-            </p>
-
-            <button
-              onClick={() => navigate("/login")}
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-7 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
-            >
-              Access Dashboard
-              <ArrowRight size={17} />
-            </button>
-          </div>
-        </section>
-
-        {/* Footer */}
-        <footer className="flex flex-col items-center justify-between gap-4 border-t border-slate-200 py-8 text-sm text-slate-500 md:flex-row">
-          <p>© 2026 Handler. All rights reserved.</p>
-
-          <div className="flex gap-6">
-            <span>Privacy</span>
-            <span>Terms</span>
-            <span>Support</span>
-          </div>
-        </footer>
-      </div>
+      <footer className="bg-indigo-900 px-5 py-8 text-center text-indigo-200">
+        Handler student management system
+      </footer>
     </div>
   );
 }

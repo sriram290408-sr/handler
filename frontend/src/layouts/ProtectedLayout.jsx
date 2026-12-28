@@ -17,10 +17,10 @@ export default function ProtectedLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-gray-50">
       <Sidebar username={username} onLogout={handleLogout} />
 
-      <main className="ml-[220px] p-4 md:p-6">
+      <main className="p-3 md:p-6 lg:ml-60">
         <Outlet />
       </main>
     </div>
