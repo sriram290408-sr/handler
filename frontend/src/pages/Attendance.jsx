@@ -455,7 +455,7 @@ export default function Attendance() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-32">
-      <div className="mx-auto max-w-6xl p-6">
+      <div className="mx-auto max-w-6xl py-2 sm:p-6">
         {/* Header */}
         <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -677,9 +677,9 @@ export default function Attendance() {
                     </div>
 
                     {/* Right */}
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex w-full items-center gap-2 sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none">
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-semibold ${style.badge}`}
+                        className={`hidden sm:inline rounded-full px-3 py-1 text-xs font-semibold ${style.badge}`}
                       >
                         {style.label}
                       </span>
@@ -733,7 +733,7 @@ export default function Attendance() {
 
       {/* Floating Save */}
       {hasUnsavedChanges && (
-        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 rounded-2xl bg-gray-900 px-6 py-4 shadow-2xl">
+        <div className="fixed inset-x-3 bottom-3 z-50 flex items-center justify-between gap-3 rounded-2xl bg-gray-900 px-4 py-3 shadow-2xl sm:inset-x-auto sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2 sm:gap-4 sm:px-6 sm:py-4">
           <div>
             <p className="text-sm font-semibold text-white">
               Attendance Modified
@@ -763,7 +763,7 @@ export default function Attendance() {
 
       {/* Saved Toast */}
       {saved && (
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-2xl bg-green-600 px-6 py-3 shadow-2xl">
+        <div className="fixed inset-x-3 bottom-3 z-50 rounded-2xl bg-green-600 px-6 py-3 text-center shadow-2xl sm:inset-x-auto sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2">
           <p className="text-sm font-semibold text-white">
             {pageType === "students" ? "Student" : "Teacher"} attendance saved
             for {formatDisplay(selectedDate)}

@@ -27,13 +27,13 @@ export default function Sidebar({ username }) {
         <span className="font-display text-xl font-semibold">Handler</span>
       </div>
 
-      <nav aria-label="Main" className="order-last grid w-full grid-cols-3 gap-1 sm:grid-cols-6 lg:order-none lg:flex lg:flex-col">
+      <nav aria-label="Main" className="order-last -mx-2 grid w-[calc(100%+1rem)] auto-cols-fr grid-flow-col gap-0.5 lg:order-none lg:mx-0 lg:flex lg:w-full lg:flex-col">
         {links.filter((l) => !isTemporary() || l.to === "/attendance").map(({ to, label, Icon }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 rounded-lg px-1 py-2 text-xs font-semibold lg:flex-row lg:gap-3 lg:px-3 lg:py-2.5 lg:text-[15px] ${
+              `flex flex-col items-center gap-1 rounded-lg py-2 text-[10px] font-semibold sm:text-xs lg:flex-row lg:gap-3 lg:px-3 lg:py-2.5 lg:text-[15px] ${
                 isActive ? "bg-white text-indigo-900" : "text-indigo-100 hover:bg-white/10 hover:text-white"
               }`
             }

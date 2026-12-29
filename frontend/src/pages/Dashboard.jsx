@@ -297,15 +297,9 @@ export default function Dashboard() {
                   nameKey="standard"
                   cx="50%"
                   cy="50%"
-                  outerRadius={115}
-                  innerRadius={60}
+                  outerRadius="70%"
+                  innerRadius="38%"
                   paddingAngle={4}
-                  label={({
-                    standard,
-                    percentage,
-                  }) =>
-                    `${standard} (${percentage}%)`
-                  }
                 >
                   {standards.map(
                     (
@@ -329,7 +323,8 @@ export default function Dashboard() {
 
                 <Tooltip />
 
-                <Legend />
+                {/* percentages go in the legend; labels around the ring get cut off */}
+                <Legend formatter={(value, entry) => `${value} (${entry.payload.percentage}%)`} />
               </PieChart>
             </ResponsiveContainer>
           </div>
