@@ -85,16 +85,6 @@ export default function Dashboard() {
       const studentsData =
         await studentsRes.json();
 
-      console.log(
-        "Dashboard:",
-        dashboardData
-      );
-
-      console.log(
-        "Students:",
-        studentsData
-      );
-
       // ─────────────────────────────────────
       // Safe students array
       // ─────────────────────────────────────
@@ -289,6 +279,7 @@ export default function Dashboard() {
             <ResponsiveContainer
               width="100%"
               height="100%"
+              initialDimension={{ width: 1, height: 1 }}
             >
               <PieChart>
                 <Pie
@@ -347,6 +338,7 @@ export default function Dashboard() {
             <ResponsiveContainer
               width="100%"
               height="100%"
+              initialDimension={{ width: 1, height: 1 }}
             >
               <LineChart
                 data={

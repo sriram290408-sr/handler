@@ -197,8 +197,6 @@ export async function createTeacher(payload) {
       : [],
   };
 
-  console.log("CREATING TEACHER PAYLOAD:", formattedPayload);
-
   return request("/teachers", {
     method: "POST",
 
@@ -238,8 +236,6 @@ export async function patchTeacher(id, payload) {
       String(cls).replace("Std ", "").trim(),
     );
   }
-
-  console.log("UPDATING TEACHER PAYLOAD:", formattedPayload);
 
   return request(`/teachers/${id}`, {
     method: "PATCH",

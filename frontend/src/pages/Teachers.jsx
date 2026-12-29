@@ -166,8 +166,6 @@ export default function Teachers() {
         ),
       };
 
-      console.log("PAYLOAD:", payload);
-
       if (editingTeacher) {
         await patchTeacher(editingTeacher.id, payload);
       } else {
