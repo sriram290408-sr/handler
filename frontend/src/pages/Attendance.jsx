@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { clearSession, isTemporary } from "../services/session";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 const WS_URL = API_BASE_URL.replace(/^http/, "ws") + "/attendance/ws";
@@ -7,6 +8,16 @@ const WS_URL = API_BASE_URL.replace(/^http/, "ws") + "/attendance/ws";
 function todayStr() {
   // local date (toISOString gives the UTC date, which is yesterday before 05:30 IST)
   return new Date().toLocaleDateString("en-CA");
+}
+
+// Turns a failed response into a readable error; a temporary user whose access ended is logged out
+async function failure(res, fallback) {
+  if (res.status === 401 && isTemporary()) {
+    clearSession();
+    window.location.assign(`${import.meta.env.BASE_URL}login`);
+  }
+  const body = await res.json().catch(() => null);
+  return new Error(typeof body?.detail === "string" ? body.detail : fallback);
 }
 
 function formatDisplay(dateStr) {
@@ -45,6 +56,7 @@ const statusStyles = {
 
 export default function Attendance() {
   const navigate = useNavigate();
+  const temporary = isTemporary();
 
   const [pageType, setPageType] = useState("students");
 
@@ -173,7 +185,7 @@ export default function Attendance() {
     );
 
     if (!res.ok) {
-      throw new Error("Failed to load student attendance");
+      throw await failure(res, "Failed to load student attendance");
     }
 
     const data = await res.json();
@@ -366,7 +378,7 @@ export default function Attendance() {
         );
 
         if (!res.ok) {
-          throw new Error("Failed to save student attendance");
+          throw await failure(res, "Failed to save student attendance");
         }
       } else {
         const records = teachers.map((teacher) => ({
@@ -452,13 +464,13 @@ export default function Attendance() {
             </h1>
 
             <p className="mt-1 text-sm text-gray-500">
-              Manage student and teacher attendance
+              {temporary ? `Student attendance for ${formatDisplay(todayStr())}` : "Manage student and teacher attendance"}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Switch */}
-            <div className="rounded-xl border border-gray-200 bg-white p-1 shadow-sm">
+            {!temporary && <div className="rounded-xl border border-gray-200 bg-white p-1 shadow-sm">
               <button
                 onClick={() => {
                   setPageType("students");
@@ -488,7 +500,7 @@ export default function Attendance() {
               >
                 Teachers
               </button>
-            </div>
+            </div>}
 
             {/* Live Status */}
             <div
@@ -510,13 +522,13 @@ export default function Attendance() {
             </div>
 
             {/* Date */}
-            <input
+            {!temporary && <input
               type="date"
               value={selectedDate}
               max={todayStr()}
               onChange={(e) => setSelectedDate(e.target.value)}
               className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm outline-none"
-            />
+            />}
 
             {/* Student Grade Filter */}
             {pageType === "students" && (
@@ -549,12 +561,12 @@ export default function Attendance() {
               Mark All Absent
             </button>
 
-            <button
+            {!temporary && <button
               onClick={() => markAll("leave")}
               className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-700 shadow-sm hover:bg-amber-100"
             >
               Mark All Leave
-            </button>
+            </button>}
           </div>
         </div>
 
@@ -641,7 +653,7 @@ export default function Attendance() {
                       </div>
 
                       <div>
-                        {pageType === "students" ? (
+                        {pageType === "students" && !temporary ? (
                           <button
                             onClick={() =>
                               navigate(`/attendance/${id}`)
@@ -698,7 +710,7 @@ export default function Attendance() {
                         Absent
                       </button>
 
-                      <button
+                      {!temporary && <button
                         onClick={() =>
                           changeStatus(id, "leave")
                         }
@@ -709,7 +721,7 @@ export default function Attendance() {
                         }`}
                       >
                         Leave
-                      </button>
+                      </button>}
                     </div>
                   </div>
                 );

@@ -74,6 +74,22 @@ export async function login(email, password) {
   return data;
 }
 
+export function tempLogin(phone, otp) {
+  return request("/auth/temp-login", { method: "POST", body: JSON.stringify({ phone, otp }) });
+}
+
+export function getAccessList() {
+  return request("/access");
+}
+
+export function createAccess(phone, name) {
+  return request("/access", { method: "POST", body: JSON.stringify({ phone, name }) });
+}
+
+export function endAccess(id) {
+  return request(`/access/${id}`, { method: "DELETE" });
+}
+
 export function logout() {
   localStorage.removeItem("token");
 }

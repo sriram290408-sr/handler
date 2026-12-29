@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Users, GraduationCap, ClipboardCheck, LogOut, MessageCircle } from "lucide-react";
+import { LayoutDashboard, Users, GraduationCap, ClipboardCheck, LogOut, MessageCircle, KeyRound } from "lucide-react";
 import logo from "../assets/handler.png";
+import { clearSession, isTemporary } from "../services/session";
 
 const links = [
   { to: "/dashboard", label: "Dashboard", Icon: LayoutDashboard },
@@ -8,14 +9,14 @@ const links = [
   { to: "/teachers", label: "Teachers", Icon: GraduationCap },
   { to: "/attendance", label: "Attendance", Icon: ClipboardCheck },
   { to: "/messages", label: "Messages", Icon: MessageCircle },
+  { to: "/access", label: "Access", Icon: KeyRound },
 ];
 
 export default function Sidebar({ username }) {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("username");
+    clearSession();
     navigate("/login");
   };
 
@@ -26,8 +27,8 @@ export default function Sidebar({ username }) {
         <span className="font-display text-xl font-semibold">Handler</span>
       </div>
 
-      <nav aria-label="Main" className="order-last grid w-full grid-cols-5 gap-1 lg:order-none lg:flex lg:flex-col">
-        {links.map(({ to, label, Icon }) => (
+      <nav aria-label="Main" className="order-last grid w-full grid-cols-3 gap-1 sm:grid-cols-6 lg:order-none lg:flex lg:flex-col">
+        {links.filter((l) => !isTemporary() || l.to === "/attendance").map(({ to, label, Icon }) => (
           <NavLink
             key={to}
             to={to}
