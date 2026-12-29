@@ -90,6 +90,21 @@ export function endAccess(id) {
   return request(`/access/${id}`, { method: "DELETE" });
 }
 
+function post(endpoint, body, token) {
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
+  return request(endpoint, { method: "POST", body: JSON.stringify(body), headers });
+}
+
+export const forgotPassword = (email) => post("/auth/forgot-password", { email });
+export const verifyResetCode = (email, code) => post("/auth/verify-reset-code", { email, code });
+export const changePassword = (password, token) => post("/auth/change-password", { password }, token);
+export const acceptInvite = (token, password) => post("/auth/accept-invite", { token, password });
+
+export const getAdmins = () => request("/admins");
+export const inviteAdmin = (email) => post("/admins/invites", { email });
+export const cancelInvite = (id) => request(`/admins/invites/${id}`, { method: "DELETE" });
+export const removeAdmin = (id) => request(`/admins/${id}`, { method: "DELETE" });
+
 export function logout() {
   localStorage.removeItem("token");
 }

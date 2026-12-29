@@ -85,6 +85,17 @@ Set all three `ADMIN_` values **before the first start**. Without them the app c
 
 3. Deploy (redeploy after any variable change). Opening the backend URL should show `Student Management API running`.
 
+#### Email (invitations and forgotten passwords)
+
+1. The owner turns on 2-Step Verification for a Gmail account, then creates an [app password](https://myaccount.google.com/apppasswords).
+2. The owner adds these in Vercel and redeploys:
+
+| Name | Value |
+|---|---|
+| `SMTP_USER` | The Gmail address |
+| `SMTP_PASSWORD` | The app password |
+| `APP_URL` | `https://<github-username>.github.io/<repository-name>` |
+
 ### Step 4: Lock the database
 
 After the first successful start, run this in Supabase (with the owner's permission). The app keeps working, and Supabase's public API can no longer read the data.
@@ -97,7 +108,7 @@ alter table public.attendance enable row level security;
 alter table public.teacher_attendance enable row level security;
 ```
 
-The message and temporary access tables already have it on. Run the Supabase security check afterwards.
+The other tables already have it on. Run the Supabase security check afterwards.
 
 ### Step 5: Website (GitHub Pages)
 
@@ -143,6 +154,6 @@ Unofficial WhatsApp Web libraries are **not** included.
 
 ## Good to know
 
-- Every login is an admin, and there is no sign-up page. To limit the Messages page to certain accounts, set `ADMIN_EMAILS` (comma separated) in Vercel.
+- Every account is an admin, and there is no public sign-up. Admins invite others from the **Access** page.
 - Message times use India time, and 10-digit phone numbers get the `91` country code.
 - Free Supabase projects pause after a period without use. Vercel's free plan is for non-commercial use.

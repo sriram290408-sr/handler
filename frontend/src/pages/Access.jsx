@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createAccess, endAccess, getAccessList } from "../services/api";
+import AdminsSection from "../components/AdminsSection";
 
 const card = "rounded-2xl border border-gray-200 bg-white p-5";
 const field = "mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 font-normal";
@@ -65,9 +66,13 @@ export default function Access() {
   return (
     <div className="mx-auto max-w-5xl space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold">Temporary access</h1>
-        <p className="text-gray-500">Let someone mark today's student attendance for 30 minutes.</p>
+        <h1 className="text-2xl font-semibold">Access</h1>
+        <p className="text-gray-500">Manage admins, and let someone mark today's attendance for 30 minutes.</p>
       </div>
+
+      <AdminsSection />
+
+      <h2 className="text-lg font-semibold">Temporary users</h2>
 
       {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-red-700">{error}</p>}
 
