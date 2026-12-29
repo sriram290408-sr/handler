@@ -279,7 +279,7 @@ export default function Teachers() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6">
+    <div className="min-h-screen bg-gray-50 sm:p-6">
       {/* HEADER */}
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -356,7 +356,7 @@ export default function Teachers() {
           {teachers.map((teacher) => (
             <div
               key={teacher.id}
-              className="rounded-3xl bg-white p-5 shadow-sm"
+              className="min-w-0 rounded-3xl bg-white p-5 shadow-sm"
             >
               {/* TOP */}
               <div className="flex flex-col-reverse gap-3 [&>div:last-child]:justify-end">
@@ -366,7 +366,7 @@ export default function Teachers() {
                   </div>
 
                   <div className="min-w-0">
-                    <h2 className="truncate text-lg font-bold">
+                    <h2 className="text-lg font-bold break-words">
                       {teacher.name}
                     </h2>
 

@@ -14,7 +14,7 @@ export default function StudentAnalysis() {
   }, [id]);
 
   return (
-    <div className="mx-auto max-w-4xl p-6">
+    <div className="mx-auto max-w-4xl py-2 sm:p-6">
       <Link to="/attendance" className="text-sm text-indigo-600">
         ← Back to attendance
       </Link>

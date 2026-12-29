@@ -4,9 +4,12 @@ import logo from "../assets/handler.png";
 import {
   Mail,
   Lock,
+  Phone,
+  KeyRound,
 } from "lucide-react";
 
-import { login } from "../services/api";
+import { login, tempLogin } from "../services/api";
+import { clearSession } from "../services/session";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -19,6 +22,29 @@ export default function Login() {
     useState(false);
 
   const [error, setError] = useState("");
+
+  const [temporary, setTemporary] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
+
+  const handleTempSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    try {
+      const data = await tempLogin(phone, otp);
+      clearSession();
+      localStorage.setItem("token", data.access_token);
+      localStorage.setItem("username", data.username);
+      localStorage.setItem("role", "temp");
+      localStorage.setItem("expiresAt", String(Date.now() + data.expires_in * 1000));
+      navigate("/attendance");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -37,6 +63,8 @@ export default function Login() {
           "Login failed: No token received"
         );
       }
+
+      clearSession();
 
       if (data?.username) {
         localStorage.setItem(
@@ -70,7 +98,7 @@ export default function Login() {
         <p className="max-w-sm font-display text-3xl leading-snug">
           Today's register, student records and teacher details in one place.
         </p>
-        <p className="text-indigo-200">For school administrators</p>
+        <p className="text-indigo-200">For school staff</p>
       </div>
 
       <div className="flex items-center justify-center px-4 py-10">
@@ -78,7 +106,23 @@ export default function Login() {
         <div className="mb-8">
           <img src={logo} alt="Handler" className="mb-4 h-14 w-14 lg:hidden" />
           <h1 className="text-2xl font-semibold text-gray-900">Log in to Handler</h1>
-          <p className="mt-2 text-gray-500">Use your administrator email and password.</p>
+          <p className="mt-2 text-gray-500">
+            {temporary ? "Use your mobile number and the OTP from the admin." : "Use your administrator email and password."}
+          </p>
+        </div>
+
+        <div className="mb-5 grid grid-cols-2 gap-1 rounded-lg border border-gray-200 p-1">
+          {[[false, "Admin"], [true, "Temporary user"]].map(([value, label]) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={temporary === value}
+              onClick={() => { setTemporary(value); setError(""); }}
+              className={`rounded-md py-2 font-semibold ${temporary === value ? "bg-indigo-600 text-white" : "text-gray-600 hover:bg-gray-100"}`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         {/* Error */}
@@ -88,7 +132,27 @@ export default function Login() {
           </div>
         )}
 
-        {/* Form */}
+        {temporary ? (
+        <form onSubmit={handleTempSubmit} className="space-y-5">
+          <label className="block text-sm font-medium text-gray-700">
+            Mobile number
+            <span className="mt-2 flex items-center rounded-lg border border-gray-300 bg-white px-4 focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-100">
+              <Phone size={18} className="text-gray-400" />
+              <input type="tel" inputMode="numeric" autoComplete="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="10-digit mobile number" className="w-full bg-transparent px-3 py-3 text-base text-gray-900 outline-none" />
+            </span>
+          </label>
+          <label className="block text-sm font-medium text-gray-700">
+            OTP
+            <span className="mt-2 flex items-center rounded-lg border border-gray-300 bg-white px-4 focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-100">
+              <KeyRound size={18} className="text-gray-400" />
+              <input inputMode="numeric" autoComplete="one-time-code" required maxLength={6} value={otp} onChange={(e) => setOtp(e.target.value)} placeholder="6-digit OTP" className="w-full bg-transparent px-3 py-3 text-base text-gray-900 outline-none" />
+            </span>
+          </label>
+          <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700">
+            {loading ? "Logging in..." : "Log in"}
+          </button>
+        </form>
+        ) : (
         <form
           onSubmit={handleSubmit}
           className="space-y-5"
@@ -158,6 +222,7 @@ export default function Login() {
             )}
           </button>
         </form>
+        )}
 
       </div>
       </div>

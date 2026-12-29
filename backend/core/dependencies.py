@@ -5,7 +5,9 @@ from sqlalchemy.orm import Session
 
 from config import settings
 from database import get_db
+from models.temp_access import TempAccess
 from models.user import User
+from services.temp_access import is_active
 
 # 🔥 Make it less strict
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -72,3 +74,29 @@ def require_admin(current_user: User = Depends(get_current_user)) -> User:
             detail="Only admin accounts can use this page.",
         )
     return current_user
+
+
+def get_attendance_user(
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> User | TempAccess:
+    """An admin, or a temporary user inside their time. Only for student attendance."""
+    subject = ""
+    if credentials is not None:
+        try:
+            subject = jwt.decode(
+                credentials.credentials, settings.secret_key, algorithms=[settings.algorithm]
+            ).get("sub") or ""
+        except JWTError:
+            pass
+
+    if not subject.startswith("temp:"):
+        return get_current_user(credentials, db)
+
+    row = db.get(TempAccess, int(subject.removeprefix("temp:")))
+    if row is None or not is_active(row):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Your temporary access has ended",
+        )
+    return row

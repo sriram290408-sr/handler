@@ -684,7 +684,7 @@ export default function Students() {
         <div className="rounded-xl bg-white p-4 shadow">
           {error && <p className="mb-3 text-red-500">{error}</p>}
           <div className="overflow-x-auto">
-            <table className="w-full border border-gray-200">
+            <table className="stack-on-mobile w-full border border-gray-200">
               <thead className="bg-gray-100">
                 <tr>
                   {[
@@ -702,7 +702,7 @@ export default function Students() {
                   ].map((h) => (
                     <th
                       key={h}
-                      className="border-b border-gray-200 px-3 py-2 text-left text-sm text-gray-900"
+                      className="border-b border-gray-200 px-2 py-2 text-left text-sm text-gray-900"
                     >
                       {h}
                     </th>
@@ -712,37 +712,37 @@ export default function Students() {
               <tbody>
                 {students.map((student) => (
                   <tr key={student.id} className="hover:bg-gray-50">
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="ID" className="border-b border-gray-200 px-2 py-2">
                       {student.id}
                     </td>
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="Name" className="border-b border-gray-200 px-2 py-2">
                       {student.name}
                     </td>
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="Father Name" className="border-b border-gray-200 px-2 py-2">
                       {student.father_name}
                     </td>
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="Gender" className="border-b border-gray-200 px-2 py-2">
                       {student.gender}
                     </td>
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="Standard" className="border-b border-gray-200 px-2 py-2">
                       {student.standard}
                     </td>
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="Medium" className="border-b border-gray-200 px-2 py-2">
                       {student.medium}
                     </td>
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="Community" className="border-b border-gray-200 px-2 py-2">
                       {student.community}
                     </td>
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="Blood Group" className="border-b border-gray-200 px-2 py-2">
                       {student.blood_group}
                     </td>
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="Phone" className="border-b border-gray-200 px-2 py-2">
                       {student.parent_phone_number}
                     </td>
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="Created Date" className="border-b border-gray-200 px-2 py-2">
                       {formatDate(student.created_at)}
                     </td>
-                    <td className="border-b border-gray-200 px-3 py-2">
+                    <td data-label="Actions" className="border-b border-gray-200 px-2 py-2">
                       <div className="flex gap-2">
                         <button
                           onClick={() => setViewingStudent(student)}

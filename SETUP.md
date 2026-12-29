@@ -97,7 +97,7 @@ alter table public.attendance enable row level security;
 alter table public.teacher_attendance enable row level security;
 ```
 
-The three message tables already have it on. Run the Supabase security check afterwards.
+The message and temporary access tables already have it on. Run the Supabase security check afterwards.
 
 ### Step 5: Website (GitHub Pages)
 
@@ -110,6 +110,7 @@ The three message tables already have it on. Run the Supabase security check aft
 - Log in with the admin email and password.
 - Add a test student, mark them absent and save.
 - Open **Messages**: the student appears, **Remove** and **Add back** work, and settings save.
+- Open **Access**, create an OTP, and log in as a temporary user in a private window: only today's attendance should open.
 - Delete the test student.
 
 ### Step 7: WhatsApp

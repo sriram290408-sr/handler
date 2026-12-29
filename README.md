@@ -57,6 +57,13 @@ Select an attendance date, update student statuses, and save records together. R
 ### Teacher Attendance
 Record and review teacher attendance by date using Present, Absent, and Leave statuses.
 
+### Temporary Attendance Access
+An administrator can let another person mark today's student attendance:
+- Enter their mobile number and create a one-time OTP, then share it with them.
+- They log in under **Temporary user** with the number and OTP within 30 minutes.
+- They get 30 minutes from login, see only today's student attendance, and can mark Present or Absent.
+- The administrator can end the access at any time.
+
 ### Parent Absence Messaging
 Connect attendance records with parent communication through WhatsApp.
 

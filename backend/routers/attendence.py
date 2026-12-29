@@ -13,11 +13,13 @@ from fastapi import (
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from core.dependencies import get_current_user
+from core.dependencies import get_attendance_user, get_current_user
 from database import get_db
 
 from models.attendence import Attendance
 from models.student import Student
+from models.temp_access import TempAccess
+from services.temp_access import india_today
 
 from schemas.attendence import (
     AttendanceBulkSave,
@@ -127,7 +129,7 @@ def get_daily_attendance(
     date_str: str = Query(..., alias="date"),
     standard: int | None = Query(default=None, ge=6, le=12),
     db: Session = Depends(get_db),
-    _current_user=Depends(get_current_user),
+    viewer=Depends(get_attendance_user),
 ):
     try:
         target_date = datetime.strptime(
@@ -140,6 +142,10 @@ def get_daily_attendance(
             status_code=400,
             detail="Invalid date format. Use YYYY-MM-DD",
         )
+
+    is_temp = isinstance(viewer, TempAccess)
+    if is_temp and target_date != india_today():
+        raise HTTPException(status_code=403, detail="You can only see today's attendance")
 
     student_query = db.query(Student)
 
@@ -177,7 +183,7 @@ def get_daily_attendance(
             StudentAttendanceStatus(
                 student_id=student.id,
                 name=student.name,
-                father_name=student.father_name,
+                father_name=None if is_temp else student.father_name,
                 standard=student.standard,
                 status=status,
             )
@@ -217,8 +223,12 @@ def get_daily_attendance(
 async def save_attendance(
     payload: AttendanceBulkSave,
     db: Session = Depends(get_db),
-    _current_user=Depends(get_current_user),
+    viewer=Depends(get_attendance_user),
 ):
+    is_temp = isinstance(viewer, TempAccess)
+    if is_temp and payload.date != india_today():
+        raise HTTPException(status_code=403, detail="You can only mark today's attendance")
+
     try:
         for record in payload.records:
             student = (
@@ -247,6 +257,10 @@ async def save_attendance(
                 )
                 .first()
             )
+
+            # Temporary users mark present or absent; leave is only kept as it was
+            if is_temp and record.status == "leave" and (existing is None or existing.status != "leave"):
+                raise HTTPException(status_code=403, detail="Only the admin can mark leave")
 
             if existing:
                 existing.status = record.status

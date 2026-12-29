@@ -15,7 +15,9 @@ from models.teacher_attendance import TeacherAttendance
 
 from models.message_settings import MessageExcluded, MessageLog, MessageSettings
 
-from routers import auth, student, dashboard, attendence, teacher, messages
+from models.temp_access import TempAccess
+
+from routers import access, auth, student, dashboard, attendence, teacher, messages
 
 
 def seed_default_admin():
@@ -84,6 +86,7 @@ def startup():
 
 
 app.include_router(auth.router)
+app.include_router(access.router)
 app.include_router(student.router)
 app.include_router(dashboard.router)
 app.include_router(attendence.router)
