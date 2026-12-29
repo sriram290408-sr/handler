@@ -64,6 +64,11 @@ An administrator can let another person mark today's student attendance:
 - They get 30 minutes from login, see only today's student attendance, and can mark Present or Absent.
 - The administrator can end the access at any time.
 
+### Admin Accounts
+- Invite another admin by email; they choose their own password from the link.
+- See every admin and pending invitation, and remove them.
+- **Forgot password:** get a login code by email, then set a new password or keep the old one.
+
 ### Parent Absence Messaging
 Connect attendance records with parent communication through WhatsApp.
 
@@ -205,7 +210,9 @@ Common configuration variables include:
 | `ADMIN_USERNAME` | Initial administrator username |
 | `ADMIN_EMAIL` | Initial administrator email |
 | `ADMIN_PASSWORD` | Initial administrator password |
-| `ADMIN_EMAILS` | Administrator email allowlist |
+| `SMTP_USER` | Gmail address that sends invitations and login codes |
+| `SMTP_PASSWORD` | Gmail app password for that address |
+| `APP_URL` | Website address used in email links |
 | `VITE_API_BASE_URL` | Backend API URL used by the frontend build |
 | `CRON_SECRET` | Secret used by the scheduled messaging workflow |
 | `WHATSAPP_TOKEN` | Meta WhatsApp API access token |

@@ -209,6 +209,10 @@ export default function Login() {
             </div>
           </div>
 
+          <p className="text-right">
+            <Link to="/forgot-password" className="font-semibold text-indigo-600">Forgot password?</Link>
+          </p>
+
           {/* Button */}
           <button
             type="submit"

@@ -11,7 +11,13 @@ class Settings(BaseSettings):
     admin_username: str = "admin"
     admin_email: str = "admin@example.com"
     admin_password: str = "admin123"
-    admin_emails: str = ""  # comma separated; empty means every login
+
+    # Email for admin invitations and forgotten passwords (Gmail address and app password)
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 465
+    app_url: str = "https://sriram290408-sr.github.io/handler"  # used in email links
 
     # Automatic WhatsApp messages; nothing is sent while these are empty.
     cron_secret: str = ""

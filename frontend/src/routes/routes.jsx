@@ -5,6 +5,8 @@ import {
 
 import Landing from "../pages/Landing";
 import Login from "../pages/Login";
+import ForgotPassword from "../pages/ForgotPassword";
+import AcceptInvite from "../pages/AcceptInvite";
 import Dashboard from "../pages/Dashboard";
 import Students from "../pages/Students";
 import Teachers from "../pages/Teachers";
@@ -25,6 +27,16 @@ const router = createBrowserRouter([
   {
     path: "/login",
     element: <Login />,
+  },
+
+  {
+    path: "/forgot-password",
+    element: <ForgotPassword />,
+  },
+
+  {
+    path: "/accept-invite",
+    element: <AcceptInvite />,
   },
 
   {

@@ -17,16 +17,16 @@ from models.message_settings import MessageExcluded, MessageLog, MessageSettings
 
 from models.temp_access import TempAccess
 
-from routers import access, auth, student, dashboard, attendence, teacher, messages
+from models.admin_auth import AdminInvite, PasswordReset
+
+from routers import access, admins, auth, student, dashboard, attendence, teacher, messages
 
 
 def seed_default_admin():
     db = SessionLocal()
 
     try:
-        user = db.query(User).filter(User.email == settings.admin_email).first()
-
-        if user:
+        if db.query(User).first():
             return
 
         db_user = User(
@@ -87,6 +87,7 @@ def startup():
 
 app.include_router(auth.router)
 app.include_router(access.router)
+app.include_router(admins.router)
 app.include_router(student.router)
 app.include_router(dashboard.router)
 app.include_router(attendence.router)
